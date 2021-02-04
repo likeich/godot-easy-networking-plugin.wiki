@@ -1,7 +1,5 @@
 Welcome to the Godot-Simple-Networking-Plugin wiki!
 
-You'll find links to the documentation for the Networking plugin here.
+The purpose of this plugin is to make networking in the Godot game engine much more simple and elegant.
 
-Networking Global
-
-NetworkSyncer Node
+The plugin consists of a [Networking Global Script](https://github.com/likeich/Godot-Simple-Networking-Plugin/wiki/Networking-Global), a new node called [NetworkSyncer](https://github.com/likeich/Godot-Simple-Networking-Plugin/wiki/NetworkSyncer-Node), and an example lobby for rapid prototyping.
