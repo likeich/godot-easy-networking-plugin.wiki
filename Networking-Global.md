@@ -9,7 +9,7 @@
 | void | start_server(port: int = DEFAULT_PORT, max_players: int = MAX_PLAYERS)    |   
 | void| start_client(address: String = "127.0.0.1", port: int = DEFAULT_PORT)     | 
 | void| exit  | 
-| array | create_players(player_object: PackedScene, their_paren: Node)| 
+| array | create_players(player_object: PackedScene, their_parent: Node)| 
 | void | show_debug |
 | void| start_game(scene_path: String) |
 
@@ -34,3 +34,19 @@ Creates a server using the parameters received or the default values in the glob
 * void start_client(address: String = "127.0.0.1", port: int = DEFAULT_PORT)
 
 Creates a networking client at the received address and port, or the defaults if not sent.
+
+* void exit
+
+Closes any network connections that are open and clears the player_ids and custom_player_data variables.
+
+* array create_players(player_object: PackedScene, their_parent: Node)
+
+Receives a player PackedScene and creates player objects using all of the active player ids. The network master is set to every player id and the objects are named after the corresponding id. Players are added as a child of the their_parent node. Returns the list of players that were made to allow for custom additions.
+
+* void show_debug
+
+Shows the networking debug overlay that gives useful information for networking purposes.
+
+* void start_game(scene_path: String)
+
+A remotesync function that changes the current scene to the String path specified for the server and all clients.
