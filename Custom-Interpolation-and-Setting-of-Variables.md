@@ -14,6 +14,8 @@ Where *variable name* is the name of the property being interpolated. For exampl
 
 * net_set_*variable name*(value)
 
-Where *variable name* is the name of the property being interpolated. This is used to have custom code for when a value is changed. An example of this can be found in the color changer code in the example project. This is useful because when values are synced over the network, the results are not always seen. 
+Where *variable name* is the name of the property being interpolated. This is used to have custom code for when a value is changed. An example of this can be found in the color changer code in the example project. This is useful because when values are synced over the network, the results are not always seen. This custom method can be used for variables in both the Synced Properties and Synced Booleans.
 
 For example, when the color of a player object in the example project is changed, the color change cannot be seen on the other servers or clients. The value is being synced correctly, so why is there no visible change? It is because the change of the variable is never checked for in any of the code. The net_set_ custom function fixes this by running custom code when a value is changed. Example below. 
+
+![til](https://github.com/likeich/Godot-Simple-Networking-Plugin/blob/main/NetSetExample.png?raw=true)
