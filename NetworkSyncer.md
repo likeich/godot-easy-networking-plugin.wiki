@@ -15,6 +15,7 @@ This node must be the child of the node it is networking. A single object can th
 | PoolStringArray | Synced Properties      |    empty |
 | PoolStringArray | Synced Booleans     |    empty |
 | int| Updates Per Second     |    60|
+| int| Updates Required     |    100|
 | bool| Print Latency     |    false|
 
 ## Property Descriptions
@@ -32,4 +33,16 @@ This is an array where the properties to be synced will be typed. Any value that
 
 * Synced Booleans - PoolString Array
 
-This is used in a similar way to the Synced Properties property. The name of the boolean variable can be typed in the array and will be synced automatically.
+This is used in a similar way to the Synced Properties property. The name of the boolean variable can be typed in the array and will be synced automatically. This can be used to sync animations, keyboard inputs, or any other booleans. Booleans can also be synced in the Synced Properties array, but the Synced Booleans array is specifically designed to use less bandwidth.
+
+* Updates Per Second - int
+
+This determines how many times a second an object will be updated. This can be changed to reduce bandwidth requirements for non-essential objects. Synced players should update 60 times per second, but non-essential objects could be synced 10 times a second or less depending on your game requirements.
+
+* Update Percent Required - int
+
+This determines how often an object will sync over the network when its properties have not changed. This is an optimization to reduce bandwidth requirements. If set to 100, all of the updates per second are guaranteed to be synced. For example, an object for aesthetic purposes is synced 10 times per second, if this is set to 100, then the object will sync 10 times per second, guaranteed. If set to 0, the object will only ever sync if its properties have changed.
+
+* Print Latency - Boolean
+
+Prints the latency of the object to the console for debug purposes.
