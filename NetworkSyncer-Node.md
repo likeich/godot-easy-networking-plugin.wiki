@@ -21,7 +21,7 @@ This node must be the child of the node it is networking. A single object can th
 ## Property Descriptions
 * Root Node - NodePath
 
-This is the root of the Network Syncer node. The "root" is the node of the scene that will be uniquely named. This is NOT the node that will be networked, that is the parent of the NetworkSyncer node. The purpose of the root node is to be uniquely named so that the NetworkSyncer nodes can be cached to a unique path. If this is not set correctly, the syncing will break.
+This is the root of the Network Syncer node. The "root" is the node of the scene that will be uniquely named. This is NOT the node that will be networked, which is the parent of the NetworkSyncer node. The purpose of the root node is to be uniquely named so that the NetworkSyncer nodes can be cached to a unique path. If this is not set correctly, the syncing will break.
 
 ***
 
@@ -39,7 +39,7 @@ This is an array where the properties to be synced will be typed. Any value that
 
 * Synced Booleans - PoolString Array
 
-This is used in a similar way to the Synced Properties property. The name of the boolean variable can be typed in the array and will be synced automatically. This can be used to sync animations, keyboard inputs, or any other booleans. Booleans can also be synced in the Synced Properties array, but the Synced Booleans array is specifically designed to use less bandwidth.
+This is used in a similar way to the Synced Properties property. The name of the boolean variable can be typed in the array and will be synced automatically. This can be used to sync animations, keyboard inputs, or any other booleans. Booleans can also be synced in the Synced Properties array, but the Synced Booleans array is specifically designed to use less bandwidth. The number of synced booleans can be up to 64, any more will cause undefined behavior (to overcome this limit, a LongBool can be sent as a property in the synced properties list with a custom net_set_ function).
 
 ***
 
