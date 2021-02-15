@@ -6,8 +6,8 @@
 | bool      | is_server   | 
 | void     | register_player_data(data: Dictionary) | 
 | String | get_local_ip     | 
-| void | start_server(port: int = DEFAULT_PORT, max_players: int = MAX_PLAYERS)    |   
-| void| start_client(address: String = "127.0.0.1", port: int = DEFAULT_PORT)     | 
+| void | start_server(port: int = DEFAULT_PORT, max_players: int = MAX_PLAYERS, net_type: NETWORK_TYPES = NETWORK_TYPES.PEER_TO_PEER)    |   
+| void| start_client(address: String = "127.0.0.1", port: int = DEFAULT_PORT, net_type: NETWORK_TYPES = NETWORK_TYPES.PEER_TO_PEER)     | 
 | void| exit  | 
 | array | create_players(player_object: PackedScene, their_parent: Node)| 
 | void | show_debug |
@@ -69,15 +69,15 @@ Returns the ip address of the OS tha starts with 192 or "" if it does not exist.
 
 ***
 
-* void start_server(port: int = DEFAULT_PORT, max_players: int = MAX_PLAYERS)
+* void start_server(port: int = DEFAULT_PORT, max_players: int = MAX_PLAYERS, net_type: NETWORK_TYPES = NETWORK_TYPES.PEER_TO_PEER)
 
 Creates a server using the parameters received or the default values in the global. Adds the server to the player_id list.
 
 ***
 
-* void start_client(address: String = "127.0.0.1", port: int = DEFAULT_PORT)
+* void start_client(address: String = "127.0.0.1", port: int = DEFAULT_PORT, net_type: NETWORK_TYPES = NETWORK_TYPES.PEER_TO_PEER)
 
-Creates a networking client at the received address and port, or the defaults if not sent.
+Creates a networking client at the received address and port, or the defaults if not sent. The net_type must be the same as the server you are attempting to join.
 
 ***
 
