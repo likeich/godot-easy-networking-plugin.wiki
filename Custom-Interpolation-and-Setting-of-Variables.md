@@ -8,7 +8,7 @@ The methods that can be created in the parent object script of a NetworkSyncer n
 
 Where *variable name* is the name of the property being interpolated. For example, if the translation is to be interpolated, the custom function would be called interpolate_translation(old, new, ratio). Using these variables, a custom interpolation function can be written. This can only be used for properties in the Synced Properties variable. An example can be found below.
 
-![til](https://github.com/likeich/Godot-Simple-Networking-Plugin/blob/main/InterpolationExample.png?raw=true)
+![til](https://github.com/likeich/Godot-Easy-Networking-Plugin/blob/main/github_assets/InterpolationExample.png?raw=true)
 
 ***
 
@@ -18,4 +18,4 @@ Where *variable name* is the name of the property being interpolated. This is us
 
 For example, when the color of a player object in the example project is changed, the color change cannot be seen on the other servers or clients. The value is being synced correctly, so why is there no visible change? It is because the change of the variable is never checked for in any of the code. The net_set_ custom function fixes this by running custom code when a value is changed. Example below. 
 
-![til](https://github.com/likeich/Godot-Simple-Networking-Plugin/blob/main/NetSetExample.png?raw=true)
+![til](https://github.com/likeich/Godot-Easy-Networking-Plugin/blob/main/github_assets/NetSetExample.png?raw=true)
